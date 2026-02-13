@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    /* Gestión de Archivos */
+    "rootDir": "./src",           // Código fuente
+    "outDir": "./dist",          // Código compilado
+    
+    /* Entorno y Módulos */
+    "module": "NodeNext",         // Soporte nativo para ESM en Node.js moderno
+    "target": "ESNext",           // Aprovecha las últimas características de JS
+    // "moduleResolution": "NodeNext", 
+    "moduleResolution": "nodenext",
+    "moduleDetection": "force",   // Trata cada archivo como un módulo independiente
+    "verbatimModuleSyntax": true, // Asegura que los imports/exports se mantengan limpios y eficientes
+
+    /* Salidas de Tipado (Importante para librerías) */
+    "sourceMap": true,            // Permite debugear el código original .ts desde el navegador/Node
+    "declaration": true,          // Genera archivos .d.ts (definiciones de tipos)
+    "declarationMap": true,       // Mapea los tipos al código original para navegación rápida
+
+    /* Rigurosidad (Strictness) */
+    "strict": true,               // Habilita todas las comprobaciones estrictas básicas
+    "noUncheckedIndexedAccess": true, // Error si intentas acceder a un objeto con índice que puede ser undefined
+    "exactOptionalPropertyTypes": true, // No permite asignar 'undefined' a una propiedad opcional si no es explícito
+    "strictNullChecks": true,     // Ya incluido en strict: true, pero bueno tenerlo presente
+
+    /* Limpieza y Calidad */
+    "noEmitOnError": true,        // MEJORA: No genera archivos .js si hay errores de tipos (evita basura en dist)
+    "removeComments": true,       // Elimina comentarios para que el código en dist sea más ligero
+    "noImplicitReturns": true,    // Asegura que todas las ramas de una función devuelvan algo
+    "noUnusedParameters": true,   // Limpia parámetros de funciones que no usas
+    "noUnusedLocals": false,       // DESCOMENTADO: Mantener variables locales sin usar es mala práctica
+    "skipLibCheck": true,         // Ignora errores en archivos de tipos de node_modules (ahorra tiempo)
+
+    /* Integración */
+    "jsx": "react-jsx",           // Moderno: no requiere importar React en cada archivo .jsx/.tsx
+    "isolatedModules": true,      // Necesario para transpiladores como esbuild o SWC
+    "esModuleInterop": true,       // Recomendado para importar librerías CommonJS sin problemas
+    "allowJs": true,
+    "checkJs": true,
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"] // Excluye dist para evitar que el compilador se "muerda la cola"
+}
