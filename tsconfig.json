@@ -11,7 +11,8 @@
     "moduleResolution": "nodenext",
     "moduleDetection": "force",   // Trata cada archivo como un módulo independiente
     "verbatimModuleSyntax": true, // Asegura que los imports/exports se mantengan limpios y eficientes
-
+    "experimentalDecorators": true,
+    
     /* Salidas de Tipado (Importante para librerías) */
     "sourceMap": true,            // Permite debugear el código original .ts desde el navegador/Node
     "declaration": true,          // Genera archivos .d.ts (definiciones de tipos)
@@ -39,5 +40,10 @@
     "checkJs": true,
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist"] // Excluye dist para evitar que el compilador se "muerda la cola"
+  "exclude": [
+    "node_modules", 
+    "dist", 
+    "07_react_ts",  
+    "**/07_react_ts/*",
+    "**/06_nodejs_ts/*"] // Excluye dist para evitar que el compilador se "muerda la cola"
 }

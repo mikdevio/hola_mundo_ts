@@ -1,11 +1,17 @@
-import type { ReactNode } from "react";
+import type { ReactNode, MouseEventHandler } from "react";
 
 interface ButtonPorps {
     children: ReactNode,
+    handleClick: MouseEventHandler<HTMLButtonElement>;
 }
 
-export default function Button({children}: ButtonPorps) {
+export default function Button({children, handleClick}: ButtonPorps) {
     return (
-        <button className="button is-primary"> {children}</button>
+        <button 
+            onClick={handleClick}
+            className="button is-primary"
+        >
+            {children}
+        </button>
     )
 }
